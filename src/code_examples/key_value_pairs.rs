@@ -22,7 +22,18 @@ pub fn run() {
         }
     }
 
-    let mut _person: BTreeMap<&str, String> = BTreeMap::new();
+    // Binary Tree Maps are interchangeable with Hash Maps, but both have their
+    // own use cases as well. HashMaps usually have faster lookup times for 
+    // random access, but BTreeMaps are better when the insert order of the 
+    // data needs to be remembered.
+    let mut person: BTreeMap<&str, String> = BTreeMap::new();
+    person.insert("name", String::from("dpad")); 
+    person.insert("origin", String::from("US"));
+
+    match person.get("name") {
+        Some(n) => println!("Name: {n}"),
+        None => println!("Couldn't find 'name' in B-Tree")
+    };
 
 }
 

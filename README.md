@@ -56,5 +56,32 @@ nums.push(8);
 let vals = Vec::from([1, 2, 3]);
 ```
 
+## HashMaps and BTreeMaps
+HashMaps and BTreeMaps are interchangeable, but each have their own use cases:
 
+### HashMap:
+Provides O(1) average-time lookups and insertions but offers no 
+guaranteed order, making it ideal for caches, frequency counters, and 
+scenarios where raw speed is the priority. 
+
+### BTreeMap 
+Maintains keys in sorted order with O(log n) operations, enabling efficient 
+range queries and deterministic iteration, which is essential for leaderboards,
+time-series data, or when keys implement Ord but not Hash.
+```rust 
+// HashMap declaration
+let mut employee: HashMap<&str, String> = HashMap::new();
+employee.insert("name", String::from("dpad"));
+
+// BTreeMap declaration
+let mut boss: BTreeMap<&str, String> = BTreeMap::new();
+boss.insert("name", String::from("joystick")); 
+boss.insert("origin", String::from("EU"));
+
+// Both use the 'get' method to access a value, which returns an Option<&V>
+match employee.get("name") {
+    Some(n) => println!("Hello {n}"),
+    None => println!("Who?")
+}
+```
 
