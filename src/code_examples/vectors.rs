@@ -10,5 +10,9 @@ pub fn run() {
     let vals: Vec<u8> = Vec::from([1, 2, 3]);
     println!("{vals:?}");
 
+    for n in nums {
+        println!("N: {n}");
+    }
+
 }
 
