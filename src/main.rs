@@ -16,6 +16,7 @@ enum CliArg {
     Arrays,
     Vectors,
     KeyValuePairs,
+    Generics,
     Help,
     UnknownCommand,
 }
@@ -26,6 +27,7 @@ impl CliArg {
             "arrays" => CliArg::Arrays,
             "vectors" => CliArg::Vectors,
             "pairs" => CliArg::KeyValuePairs,
+            "generics" => CliArg::Generics,
             "help" => CliArg::Help,
             _ => CliArg::UnknownCommand
         }
@@ -43,6 +45,7 @@ fn main() {
                 CliArg::Arrays => arrays::run(),
                 CliArg::Vectors => vectors::run(),
                 CliArg::KeyValuePairs => key_value_pairs::run(),
+                CliArg::Generics => generics::run(),
                 CliArg::Help => { show_help = true; }, 
                 CliArg::UnknownCommand => {
                     println!("\x1b[1;31mInvalid option: {arg}");
