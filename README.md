@@ -2,6 +2,7 @@
 These are code examples that I've written to use as a reference when I forget 
 something about how Rust works.
 
+
 ## Variables
 Declare variables with the `let` keyword. All variables in Rust are immutable
 by default. Add the `mut` keyword to make a variable mutable. Type annotations
@@ -22,6 +23,7 @@ Integer types can be prefixed with `u` or `i` where **u** is *unsigned* and
 **i** is *signed*. The number attached to the prefix is the number of bits in 
 the number. The maximum size in Rust is **128**. *Examples*: `i8`, `u16`,
 `u32`, `i64`, `u128`.
+
 
 ## Arrays 
 Arrays are stack allocated in Rust, and must have their sizes known at compile 
@@ -47,6 +49,7 @@ text[2] = 'A';  // <- Valid indexing
 text[5] = 'C';  // <- Invalid indexing. Will throw compiler error.
 ```
 
+
 ## Vector
 Vectors are like arrays, but they are heap allocated, and are growable. Unlike
 arrays, their size does not to be known at compile time.
@@ -55,6 +58,7 @@ let mut nums: Vec<u8> = Vec::new();
 nums.push(8);
 let vals = Vec::from([1, 2, 3]);
 ```
+
 
 ## HashMaps and BTreeMaps
 HashMaps and BTreeMaps are interchangeable, but each have their own use cases:
@@ -84,4 +88,72 @@ match employee.get("name") {
     None => println!("Who?")
 }
 ```
+
+
+## Traits
+Rust traits define shared behavior that types can implement, similar to 
+interfaces in other languages. Take the `enum` defined below as an example. 
+```rust
+#[derive(Debug)]
+enum ServerWarning { ProcessUnresponsive(usize), ProcessCrashed(usize) }
+enum ServerStatus { Running, Down }
+```
+
+### From
+Traits that allow the `enum` to be converted to and from the `u8` type are 
+implemented below. First, we define the `From<ServerStatus>` trait. `From`
+is infallible, meaning it cannot fail. This works for the `ServerStatus` to 
+`u8` conversion because there are only 2 `ServerStatus` variants, but 256 `u8` 
+values.
+```rust
+impl From<ServerStatus> for u8 {
+    fn from(s: ServerStatus) -> Self {
+        match s {
+            ServerStatus::Running => 1,
+            ServerStatus::Down => 0
+        }
+    }
+}
+```
+Implementing the `From` trait automatically gives you access to `into()`, which
+consumes the object and returns the desired data type.
+```rust
+let up = ServerStatus::Running;
+let up_status_code: u8 = up.into();  // 'up' is consumed here
+```
+
+### TryFrom
+While the `ServerStatus` to `u8` conversion is infallible, the same is not 
+true for the `u8` to `ServerStatus`. A `u8` status code of **3** should not be 
+converted into an object of type `ServerStatus` because there are only 2
+variants of `ServerStatus`.
+```rust
+impl TryFrom<u8> for ServerStatus {
+    type Error = String;
+    fn try_from(value: u8) -> Result<Self, Self::Error> {
+        match value {
+            0 => Ok(ServerStatus::Down),
+            1 => Ok(ServerStatus::Running),
+            _ => Err(format!("Invalid status code: {value}"))
+        }
+    }
+}
+```
+
+### Custom Traits
+The examples so far made use of traits that built into Rust by default. 
+Defining your own traits can be incredibly useful as well.
+```rust
+trait BasicAbilities {
+    fn attack() -> u32;
+    fn defend() -> u32;
+}
+
+trait MagicAbilities {
+    fn cast_healing() -> u32;
+    fn cast_buff() -> u32;
+}
+```
+
+
 
