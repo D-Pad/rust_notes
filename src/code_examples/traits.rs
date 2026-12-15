@@ -37,13 +37,8 @@ impl TryFrom<u8> for ServerStatus {
 
 // --------------------------- Custom Traits ------------------------------- //
 pub trait BasicAbilities {
-    fn attack() -> u32;
-    fn defend() -> u32;
-}
-
-pub trait MagicAbilities {
-    fn cast_healing() -> u32;
-    fn cast_buff() -> u32;
+    fn attack(&self) -> u32;
+    fn defend(&self, incoming_damage: u32) -> u32;
 }
 
 

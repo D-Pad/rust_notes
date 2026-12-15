@@ -1,61 +1,89 @@
+use crate::traits::{
+    BasicAbilities, 
+};
 
 
-enum AiType {
-    Aggressive,
-    Docile
-}
-
-enum WeaponType {
-    Sword,
-    Spear,
-    Staff,
-    Wand
-}
-
-struct Weapon {
-    base_damage: u32,
-    weight: u32,
-    weapon_type: WeaponType
-}
-
-enum Item {
-    Weapon(Weapon),
-    Gold(u8)
-}
-
-
+// Character types 
 struct CharacterStats {
-    health: i32,
-    max_health: i32,
-    attack: i32,
+    attack: u32,
 }
 
 struct Player {
     stats: CharacterStats,
     
     // Player-only fields
-    inventory: Vec<Item>,
+    gold: u32,
     experience: u32,
 }
 
-struct Enemy<const N: usize> {
+impl Player {
+    
+    fn add_gold(&mut self, amount: u32) {
+        self.gold += amount; 
+    }
+
+    fn spend_gold(&mut self, amount: u32) {
+        self.gold -= amount;
+    }
+
+    fn add_experience(&mut self, amount: u32) {
+        self.experience += amount;
+    }
+
+}
+
+struct Enemy {
     stats: CharacterStats,
     
     // Enemy-only fields
-    ai_type: AiType,
-    droppable_loot: Vec<Item>,
 }
 
-struct Npc {
-    stats: CharacterStats,
-    
-    // NPC-only
-    dialogue: String,
-    is_unkillable: bool,
+impl BasicAbilities for Player {
+    fn attack(&self) -> u32 {
+        self.stats.attack
+    }
+    fn defend(&self, incoming_damage: u32) -> u32 {
+        incoming_damage / 2     
+    }
 }
 
+impl BasicAbilities for Enemy {
+    fn attack(&self) -> u32 {
+        self.stats.attack
+    }
+    fn defend(&self, incoming_damage: u32) -> u32 {
+        incoming_damage / 2     
+    }
+}
 
 pub fn run() {
+
+    let mut player = Player {
+        stats: CharacterStats {
+            attack: 5,
+        },
+        gold: 10,
+        experience: 0
+    };
+
+    let enemies: [Enemy;2] = [
+        Enemy {
+            stats: CharacterStats { 
+                attack: 3, 
+            },
+        },
+        Enemy {
+            stats: CharacterStats { 
+                attack: 4, 
+            },
+        }
+    ];
+
+    // Game loop
+    enemies[0].defend(player.attack());
+    player.add_gold(2);
+    player.spend_gold(1);
+    player.add_experience(200);
 
 }
 
