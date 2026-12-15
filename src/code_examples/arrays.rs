@@ -1,14 +1,14 @@
 
 
-pub fn run() {
+const ARRAY_LENGTH: usize = 4;
 
-    const ARRAY_LENGTH: usize = 4;
+pub fn run() {
 
     // Typical array definition
     let _nums: [u8;ARRAY_LENGTH] = [0, 0, 0, 0];
 
     // Shorthand definition with 4 repeating 0's 
-    let _vals: [u8;4] = [0;4];
+    let _vals: [u8;ARRAY_LENGTH] = [0;ARRAY_LENGTH];
 
     // Mutable array definition without type annotation
     let mut name = ['a', 'a', 'a', 'a'];
