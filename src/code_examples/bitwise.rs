@@ -1,5 +1,11 @@
 
+
 // Helper functions 
+/// # Integer to Binary String Conversion
+/// For debugging purposes only.
+/// 
+/// ## Parameters
+///  - **int**: Returns a string of binary characters.
 fn int_to_binary_str(int: u8) -> String {
     
     let mut bin_str: String = String::new();
@@ -23,9 +29,9 @@ fn int_to_binary_str(int: u8) -> String {
 }
 
 /// # Boolean From Byte Key
-/// Takes in a u8 value, and an index to return a boolean value from a specific
-/// bit. This was my best attempt at a manual implementation without bitwise
-/// operations.
+/// This was my best attempt at a manual implementation without bitwise
+/// operations. Takes in a `u8` value, and an index to return a boolean value 
+/// from a specific bit.
 fn bool_from_byte(key: u8, index: usize) -> Option<bool> {
     
     if index > 7 {
@@ -34,11 +40,11 @@ fn bool_from_byte(key: u8, index: usize) -> Option<bool> {
     
     let shifted_index: usize = (7_i8 - (index as i8)).abs() as usize;
     let mut remainder: u8 = key;
-    
+    let mut bit_val: bool = false;
+
     for i in (shifted_index..8).rev() {
 
         let x: u8 = 2_u8.pow(i as u32);
-        let bit_val: bool;
         
         if remainder >= x {
             bit_val = true;
@@ -49,12 +55,12 @@ fn bool_from_byte(key: u8, index: usize) -> Option<bool> {
         }
         
         if i == shifted_index {
-            return Some(bit_val);
+            break;
         }
         
-    }
+    };
     
-    None
+    Some(bit_val)
     
 }
 
