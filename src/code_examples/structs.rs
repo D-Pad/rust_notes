@@ -1,6 +1,6 @@
 
 use crate::code_examples::traits::{
-    BasicAbilities, 
+    BasicAbilities,
 };
 
 

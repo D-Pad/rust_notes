@@ -1,4 +1,27 @@
 
+// Helper functions 
+fn int_to_binary_str(int: u8) -> String {
+    
+    let mut bin_str: String = String::new();
+    let mut x: u8 = int; 
+
+    for i in (0..8).rev() {
+        
+        let y = 2_u8.pow(i);
+        
+        if x >= y {
+            x -= y;
+            bin_str.push('1');
+        }
+        else {
+            bin_str.push('0');
+        }
+    
+    }
+
+    bin_str 
+}
+
 /// # Boolean From Byte Key
 /// Takes in a u8 value, and an index to return a boolean value from a specific
 /// bit. This was my best attempt at a manual implementation without bitwise
@@ -69,31 +92,46 @@ impl BoolMask {
 
 
 pub fn run() { 
-    
+   
     println!("\x1b[1;36mBoolean Mask from u8 examples:\x1b[0m");
-    
-    for boolean_byte_key in [128_u8, 254_u8, 3_u8] {
+    let mut bool_str = String::new();
+  
+    fn bit_to_char(bit: bool) -> char {
+        if bit { 'T' } else { 'F' }
+    }
+
+    for byte_key in [128_u8, 254_u8, 3_u8] {
+      
+        println!("\n\x1b[1;33m ------ BIT MAP: {byte_key} ------\x1b[0m");
+        let bin_str = int_to_binary_str(byte_key);
+
+        println!("\x1b[1;32m  Manual implementation:\x1b[0m");
+        println!("  +----------+----------+");
+        println!("  | binary   | bool     |\n  +----------+----------+");
         
-        println!("\x1b[1;33mbit key: {boolean_byte_key}\x1b[0m");
-        
-        println!("\nManual implementation:\n");
-        println!("index | bit | bool\n--------------------");
+        bool_str.clear();
         for i in 0..8 {
-            if let Some(b) = bool_from_byte(boolean_byte_key, i) {
-                let n: u8 = if b { 1 } else { 0 };
-                println!("{i}     | {n}   | {b}");
-                 
+            if let Some(bit) = bool_from_byte(byte_key, i) {
+                bool_str.push(bit_to_char(bit));
             };
         }
+        println!("  | {} | {} |\n  +----------+----------+", bin_str, bool_str);
 
-        println!("\nBitwise operator implementation:\n");
-        println!("index | bit | bool\n--------------------");
-        let bool_mask = BoolMask::new(boolean_byte_key); 
+        println!("\x1b[1;32m\n  Bitwise operator implementation:\x1b[0m");
+        println!("  +----------+----------+");
+        println!("  | binary   | bool     |\n  +----------+----------+");
+        
+        let bool_mask = BoolMask::new(byte_key); 
+        bool_str.clear();
         for i in 0..8 {
-            if let Some(b) = bool_mask.get_bit(i as usize) {
-                let n: u8 = if b { 1 } else { 0 };
-                println!("{i}     | {n}   | {b}");
+            if let Some(bit) = bool_mask.get_bit(i as usize) {
+                bool_str.push(bit_to_char(bit));
             };
         } 
+        println!("  | {} | {} |\n  +----------+----------+", bin_str, bool_str);
     }
+
+    const X: u8 = 253;
+    let b_str: String = int_to_binary_str(X);
+    println!("\n{X} = {b_str}");
 }
