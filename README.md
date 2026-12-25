@@ -89,6 +89,60 @@ match employee.get("name") {
 }
 ```
 
+## Structs
+Structs allow us to create custom data structures.
+```rust
+struct BasicAttacks {
+    base_damage: u8,
+}
+
+struct MagicCaster {
+    base_damage: u8,
+    fire_damage: u8,
+}
+
+enum Class { Mage(MagicCaster), Warrior(BasicAttacks) }
+
+struct Player {
+    health: u8,
+    class: Class,
+}
+```
+
+Struct behaviors can be implement with an `impl` block. These are similar to 
+class methods in OOP languages.
+```rust
+impl BasicAttacks { pub fn base_dmg(&self) -> u8 { self.base_damage } }
+impl MagicCaster  { pub fn base_dmg(&self) -> u8 { self.base_damage } }
+
+impl Player {
+    pub fn base_damage(&self) -> u8 {
+        match self.class {
+            Class::Mage(ref sc) => sc.base_dmg(),
+            Class::Warrior(ref ba) => ba.base_dmg()
+        }
+    }
+}
+```
+
+### Usage
+```rust
+fn main() {
+    
+    let player = Player { 
+        health: 100,
+        class: Class::Mage(
+            MagicCaster {
+                base_damage: 10,
+                fire_damage: 12
+            }),
+    };
+    
+    println!("Health: {}", player.health);
+    println!("DMG: {}", player.base_dmg());
+
+}
+```
 
 ## Traits
 Rust traits define shared behavior that types can implement, similar to 
