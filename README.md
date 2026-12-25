@@ -155,5 +155,83 @@ trait MagicAbilities {
 }
 ```
 
+## Bitwise Operations
+Bitwise operations can be used to manipulate individual bits of a value.
+
+### SHIFT Operator: >> or <<
+Shift the bits of a value up or down by `x` amount.
+```rust
+let x: u8 = 0b11110000;
+let y: u8 = x >> 4;
+assert_eq!(y, 0b00001111);
+```
+
+Bits will "fall off of the end" when pushed beyond the edge.
+```rust
+let x: u8 = 0b11110000;
+let y: u8 = x << 2;
+assert_eq!(y, 0b11000000);
+```
+
+### NOT Operator: !
+Using the **NOT** operator on an integer will invert each bit.
+```rust
+let x: u8 = 0b01011000;
+let y: u8 = !x; 
+assert_eq!(y, 0b10100111);
+```
+
+### AND Operator: &
+The **AND** operator is used on 2 values, and returns a new value that only has
+an *ON* value for each bit where value `x` and `y` both have an *ON* value. 
+```rust 
+let x: u8 = 0b00100001;
+let y: u8 = 0b01000001;
+assert_eq!(x & y, 0b00000001);
+```
+
+### OR Operator: |
+An **OR** operation on 2 values returns a new value that has an *ON* bit for
+any *ON* bit that either value has.
+```rust
+let x: u8 = 0b01000001;
+let y: u8 = 0b00100001;
+assert_eq!(x | y, 0b01100001);
+```
+
+### Full Example:
+    
+```rust
+fn main() {
+
+    let mut x: u8;
+    let mut y: u8;
+    let mut z: u8;
+    
+    x = 0b11110000;
+    y = 0b00001111;  // Shift right 4 bits.
+    assert_eq!(y, !x);
+
+    x = 0b11110000;
+    y = 0b11000000;  // Shift left 2 bits.
+    assert_eq!(x << 2, y);
+
+    x = 0b01011000;
+    y = 0b10100111;  // Invert bits
+    assert_eq!(y, !x);
+    
+    x = 0b00100001;
+    y = 0b01000001;
+    z = 0b00000001;  // Logical AND operation
+    assert_eq!(x & y, z);
+    
+    x = 0b00100001;
+    y = 0b01000001;
+    z = 0b01100001;  // Logical OR operation
+    assert_eq!(x | y, z);
+
+}
+```
+
 
 
