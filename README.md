@@ -276,12 +276,12 @@ fn main() {
     
     x = 0b00100001;
     y = 0b01000001;
-    z = 0b00000001;  // Logical AND operation
+    z = 0b00000001;  // Bitwise AND operation
     assert_eq!(x & y, z);
     
     x = 0b00100001;
     y = 0b01000001;
-    z = 0b01100001;  // Logical OR operation
+    z = 0b01100001;  // Bitwise OR operation
     assert_eq!(x | y, z);
 
 }
